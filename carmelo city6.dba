@@ -1,0 +1,2233 @@
+
+
+
+dim seting(7)
+load ARRAY "menu\SETTING.CFG",seting()
+
+REm
+SET DISPLAY MODE 800, 600, 16
+BACKDROP On
+COLOR BACKDROP rgb(0,0,0)
+SYNC RATE 60
+sync on
+CLS
+hide mouse
+
+
+load sound "menu\sonidos\logo.wav",1
+load sound "menu\sonidos\logo2.wav",2
+load sound "menu\sonidos\logo3.wav",4
+load sound "menu\sonidos\punk.wav",3
+load sound "menu\sonidos\punk2.wav",5
+play sound 2
+
+menu1:
+
+`presentacion****************************************
+autocam off
+position camera 0,5,-50
+load image "menu\reflejo.bmp",100,1
+
+load object "menu\objetos\logo.x",1
+SET SPHERE MAPPING ON 1,100
+for i=0 to 360*2 step 5
+   yrotate object 1,90+i
+   sync
+next i
+
+load object "menu\objetos\logo1.x",2
+position object 2,0,0,-10
+rem SET SPHERE MAPPING ON 2,100
+play sound 4
+for i=0 to 360*2 step 10
+   yrotate object 2,90+180+i/2
+   sync
+next i
+
+load object "menu\objetos\logo2.x",3
+position object 3,0,0,-20
+rem SET SPHERE MAPPING ON 3,100
+play sound 4
+for i=0 to 360*2 step 10
+   yrotate object 3,90+180+i/2
+   sync
+next i
+
+load object "menu\objetos\logo3.x",4
+position object 4,0,0,-30
+rem SET SPHERE MAPPING ON 4,100
+play sound 4
+for i=0 to 360*2 step 10
+   yrotate object 4,90+180+i/2
+   sync
+next i
+
+
+
+for i=0 to 10 step 1
+   position object 2,0,0,-13+(i)
+   sync
+next i
+set object light 2,0
+play sound 3
+
+for i=0 to 20 step 1
+   position object 3,0,0,-22+(i)
+   sync
+next i
+set object light 3,0
+play sound 3
+
+for i=0 to 30 step 1
+   position object 4,0,0,-31+(i)
+   sync
+next i
+set object light 4,0
+play sound 3
+
+set object light 1,0
+
+for i=0 to 200 step 1
+   move camera .08
+   sync
+next i
+
+load object "menu\objetos\logo4.x",5
+position object 5,0,0,-50
+set object light 5,0
+for i=0 to 100 step 5
+move object 5,1.97
+   sync
+next i
+
+play sound 5
+
+for i=720 to 0 step -10
+    move camera sin(wrapvalue(i))*(i/350)
+   sync
+next i
+stop sound 5
+play sound 1
+
+for i=0 to 2000 step 5
+SCROLL OBJECT TEXTURE 5, 0.003,0
+
+    if i>1500 then move camera .4
+   sync
+next i
+
+DELETE OBJECT 1
+DELETE OBJECT 2
+DELETE OBJECT 3
+DELETE OBJECT 4
+DELETE OBJECT 5
+delete image 100
+`finaliza presentacion ******************************************************************
+
+load ARRAY "menu\SETTING.CFG",seting()
+rem settings predefinidos
+rem modo de video
+`seting(1)=2
+rem 16 bits o 32 bits
+`seting(2)=0
+rem efectos apagar encender
+`seting(3)=1
+rem volumen de la musica
+`seting(5)=60
+rem volumen de los sonidos
+`seting(6)=160
+rem teclado o jostik
+`seting(7)=0
+
+load music "menu\sonidos\musica.mp3",1
+PLAY MUSIC 1
+SET MUSIC VOLUME 1,seting(5)/2
+
+`preseenta ****************************************************
+load image "menu\objetos\presenta.bmp",100
+cls
+sync
+sprite 1,0,0,100
+
+for i=0 to 1800 step 2
+   SET SPRITE ALPHA 1,250-250*abs(cos(i/10))
+   sync
+next i
+
+delete sprite 1
+DELETE IMAGE 100
+
+`finaliza presenta ********************************************************
+
+delete sound 1
+delete sound 2
+delete sound 3
+delete sound 4
+delete sound 5
+sync off
+
+
+
+
+
+load sound "menu\sonidos\rafaga.wav",1
+
+
+load image "menu\fondo.bmp",1
+
+
+COLOR BACKDROP 0
+
+
+load image "menu\jugar.bmp",2
+load image "menu\estadisticas.bmp",3
+load image "menu\opciones.bmp",4
+load image "menu\salir.bmp",5
+load image "menu\cursor.bmp",6
+load image "menu\opcionesventana.bmp",7
+load image "menu\video.bmp",8
+load image "menu\sonido.bmp",9
+load image "menu\controles.bmp",10
+load image "menu\volver.bmp",11
+load image "menu\audioventana.bmp",12
+load image "menu\+.bmp",13
+load image "menu\-.bmp",14
+load image "menu\pos.bmp",15
+load image "menu\videoventana.bmp",16
+load image "menu\640x480.bmp",17
+load image "menu\800x600.bmp",18
+load image "menu\1024x768.bmp",19
+load image "menu\1152x864.bmp",20
+load image "menu\1280x960.bmp",21
+load image "menu\1600x1200.bmp",22
+load image "menu\apagar.bmp",23
+load image "menu\encender.bmp",24
+load image "menu\16bits.bmp",25
+load image "menu\32bits.bmp",26
+load image "menu\controlventana.bmp",27
+load image "menu\tecladoon.bmp",28
+load image "menu\tecladooff.bmp",29
+load image "menu\joystickon.bmp",30
+load image "menu\joystickoff.bmp",31
+
+gosub iniciarmenu
+
+function deslisar(nsprite,x1,x,y1,imagen,velo)
+            SET SOUND VOLUME 1,(seting(6)/2)+5
+            play sound 1
+            FOR I=x1 TO x STEP velo
+                   sprite nsprite, I,y1,imagen
+                   if i mod 40 =0 then SYNC
+            NEXT I
+endfunction
+
+
+iniciarmenu:
+
+   sprite 1, 0,0,1
+   REM JUGAR
+   deslisar(2,-250,20,150,2,10)
+   REM ESTADISTICAS
+   deslisar(3,1000,120,230,3,-10)
+   REM OPCIONES
+   deslisar(4,-250,220,310,4,10)
+   REM SALIR
+   deslisar(5,1000,320,390,5,-10)
+
+   do
+REM JUGAR
+      sprite 600, mousex(),mousey(),6
+      SET SPRITE PRIORITY 600,1
+      if SPRITE COLLISION(2,600)
+         SIZE SPRITE 2,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 5
+            DELETE SPRITE 600
+            deslisar(2,20,800,150,2,1)
+            DELETE SPRITE 2
+            delete sound 1
+            SAVE ARRAY "menu\SETTING.CFG",seting()
+
+            cls
+            goto inicio
+         endif
+      else
+         SIZE SPRITE 2,376,72
+      endif
+
+REM ESTADISTICAS
+      if SPRITE COLLISION(3,600)
+         SIZE SPRITE 3,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 2
+            DELETE SPRITE 4
+            DELETE SPRITE 5
+            deslisar(3,120,800,230,3,1)
+            DELETE SPRITE 3
+            wait 1000
+            goto menu1
+         endif
+
+      else
+          SIZE SPRITE 3,376,72
+      endif
+REM OPCIONES
+      if SPRITE COLLISION(4,600)
+         SIZE SPRITE 4,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 2
+            DELETE SPRITE 5
+            deslisar(4,220,800,310,4,1)
+            DELETE SPRITE 4
+            wait 1000
+            goto opciones
+         endif
+      else
+          SIZE SPRITE 4,376,72
+      endif
+REM SALIR
+      if SPRITE COLLISION(5,600)
+         SIZE SPRITE 5,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 2
+            deslisar(5,320,800,390,5,1)
+            DELETE SPRITE 5
+            SAVE ARRAY "menu\SETTING.CFG",seting()
+            END
+         endif
+      else
+         SIZE SPRITE 5,376,72
+      endif
+
+loop
+end
+
+
+opciones:
+
+   rem fondo
+   sprite 1, 0,0,1
+   rem ventana
+   deslisar(2,-250,20,150,7,10)
+   REM SET SPRITE ALPHA 2, 200
+   deslisar(3,1000,50,220,8,-10)
+   deslisar(4,-250,50,300,9,10)
+   deslisar(5,1000,50,380,10,-10)
+   rem volver
+   deslisar(7,-250,500,390,11,10)
+
+   do
+      sprite 600, mousex(),mousey(),6
+      SET SPRITE PRIORITY 600,1
+
+      if SPRITE COLLISION(3,600)
+         if MOUSECLICK()=1
+            DELETE SPRITE 4
+            DELETE SPRITE 5
+            DELETE SPRITE 7
+            DELETE SPRITE 2
+            deslisar(3,50,800,220,8,1)
+            DELETE SPRITE 3
+            wait 1000
+            goto videomenu
+         endif
+         SIZE SPRITE 3,376+20,72+3
+      else
+          SIZE SPRITE 3,376,72
+      endif
+
+      if SPRITE COLLISION(4,600)
+         SIZE SPRITE 4,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 5
+            DELETE SPRITE 7
+            DELETE SPRITE 2
+            deslisar(4,50,800,300,9,1)
+            DELETE SPRITE 4
+            wait 1000
+            goto audiomenu
+         endif
+      else
+          SIZE SPRITE 4,376,72
+      endif
+
+      if SPRITE COLLISION(5,600)
+         SIZE SPRITE 5,376+20,72+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 7
+            DELETE SPRITE 2
+            deslisar(5,50,800,380,10,1)
+            DELETE SPRITE 5
+            wait 1000
+            goto controlmenu
+         endif
+      else
+         SIZE SPRITE 5,376,72
+      endif
+
+      if SPRITE COLLISION(7,600)
+         SIZE SPRITE 7,135+10,53+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 2
+            DELETE SPRITE 5
+            deslisar(7,500,800,390,11,1)
+            DELETE SPRITE 7
+            wait 1000
+            goto iniciarmenu:
+         endif
+      else
+         SIZE SPRITE 7,135,53
+      endif
+   loop
+
+
+audiomenu:
+
+   rem fondo
+   sprite 1, 0,0,1
+   rem ventana
+   deslisar(2,-250,20,150,12,10)
+   REM +SET SPRITE ALPHA 2, 200
+rem subir musica
+   deslisar(3,1000,273,253,13,-10)
+rem bajar musica
+   deslisar(4,-250,50,253,14,10)
+rem subir efectos
+   deslisar(5,1000,273,319,13,-10)
+rem bajar efectos
+   deslisar(6,-250,50,319,14,10)
+rem barra de musica
+   deslisar(7,1000,72,253,15,-10)
+rem barra de sonido
+   deslisar(8,1000,72,319,15,-10)
+   rem volver
+   deslisar(10,-250,500,390,11,10)
+
+   do
+
+      sprite 600, mousex(),mousey(),6
+      SET SPRITE PRIORITY 600,1
+
+      if seting(5)>190 then seting(5)=190:
+      if seting(5)<0 then seting(5)=0:
+
+      if seting(6)>190 then seting(6)=190:
+      if seting(6)<0 then seting(6)=0:
+
+      SIZE SPRITE 7,1+seting(5),34
+      SIZE SPRITE 8,1+seting(6),34
+
+
+rem aumenta el volumen de la musica
+      if SPRITE COLLISION(3,600)
+         SIZE SPRITE 3,17+4,34+4
+         if MOUSECLICK()=1
+            seting(5)=seting(5)+1
+            SET music VOLUME 1,(seting(5)/2)
+            wait 10
+         endif
+      else
+          SIZE SPRITE 3,17,34
+      endif
+
+rem disminuye el volumen de la musica
+      if SPRITE COLLISION(4,600)
+         SIZE SPRITE 4,17+4,34+4
+         if MOUSECLICK()=1
+              seting(5)=seting(5)-1
+              SET music VOLUME 1,(seting(5)/2)
+              wait 10
+         endif
+      else
+          SIZE SPRITE 4,17,34
+      endif
+
+rem aumenta el volumen del sonido
+      if SPRITE COLLISION(5,600)
+         SIZE SPRITE 5,17+4,34+4
+         if MOUSECLICK()=1
+            if seting(6)<190 then seting(6)=seting(6)+5
+            SET sound VOLUME 1,(seting(6)/2)+5
+            play sound 1
+            wait 50
+         endif
+      else
+         SIZE SPRITE 5,17,34
+      endif
+
+rem disminuye el volumen del sonido
+      if SPRITE COLLISION(6,600)
+         SIZE SPRITE 6,17+4,34+4
+         if MOUSECLICK()=1
+            if seting(6)>6 then seting(6)=seting(6)-5
+            SET sound VOLUME 1,(seting(6)/2)+5
+            play sound 1
+            wait 50
+         endif
+      else
+         SIZE SPRITE 6,17,34
+      endif
+
+      if SPRITE COLLISION(10,600)
+         SIZE SPRITE 10,135+10,53+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 2
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 5
+            DELETE SPRITE 6
+            DELETE SPRITE 7
+            DELETE SPRITE 8
+            deslisar(10,500,800,390,11,1)
+            DELETE SPRITE 10
+            wait 1000
+            goto opciones
+         endif
+      else
+         SIZE SPRITE 10,135,53
+      endif
+   loop
+
+videomenu:
+
+   rem fondo
+   sprite 1, 0,0,1
+   rem ventana
+   deslisar(2,-250,20,150,16,10)
+   REM +SET SPRITE ALPHA 2, 200
+   deslisar(3,1000,273,253,13,-10)
+   deslisar(4,-250,50,253,14,10)
+   deslisar(5,1000,72,253,15,-10)
+   deslisar(6,1000,80,223,17,-10)
+    if seting(2)=0 then deslisar(7,-250,80,320,25,10) else deslisar(7,-250,80,320,26,10)
+    if seting(3)=0 then deslisar(8,1000,80,400,24,-10)  else deslisar(8,1000,80,400,23,-10)
+   rem volver
+   deslisar(10,-250,500,390,11,10)
+
+   do
+
+      sprite 600, mousex(),mousey(),6
+      SET SPRITE PRIORITY 600,1
+
+      if seting(1)>5 then seting(1)=5:
+      if seting(1)<0 then seting(1)=0:
+
+      if seting(1)=0 then sprite 6,80,223,17:
+      if seting(1)=1 then sprite 6,80,223,18:
+      if seting(1)=2 then sprite 6,80,223,19:
+      if seting(1)=3 then sprite 6,80,223,20:
+      if seting(1)=4 then sprite 6,80,223,21:
+      if seting(1)=5 then sprite 6,80,223,22:
+
+      SIZE SPRITE 5,1+(seting(1)*38),34
+
+      if SPRITE COLLISION(3,600)
+         SIZE SPRITE 3,17+4,34+4
+         if MOUSECLICK()=1
+            seting(1)=seting(1)+1
+            wait 500
+         endif
+      else
+          SIZE SPRITE 3,17,34
+      endif
+
+      if SPRITE COLLISION(4,600)
+         SIZE SPRITE 4,17+4,34+4
+         if MOUSECLICK()=1
+            seting(1)=seting(1)-1
+            wait 500
+         endif
+      else
+          SIZE SPRITE 4,17,34
+      endif
+
+      if SPRITE COLLISION(7,600)
+         SIZE SPRITE 7,187+10,53+3
+         if MOUSECLICK()=1
+            if seting(2)=0
+               seting(2)=1
+               sprite 7,80,320,26
+            else
+               seting(2)=0
+               sprite 7,80,320,25
+            endif
+            wait 500
+         endif
+      else
+          SIZE SPRITE 7,187,53
+      endif
+
+      if SPRITE COLLISION(8,600)
+         SIZE SPRITE 8,187+10,53+3
+         if MOUSECLICK()=1
+            if seting(3)=0
+               seting(3)=1
+               sprite 8,80,400,23
+            else
+               seting(3)=0
+               sprite 8,80,400,24
+            endif
+            wait 500
+         endif
+      else
+          SIZE SPRITE 8,187,53
+      endif
+
+
+
+
+      if SPRITE COLLISION(10,600)
+         SIZE SPRITE 10,135+10,53+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 2
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            DELETE SPRITE 5
+            DELETE SPRITE 6
+            DELETE SPRITE 7
+            DELETE SPRITE 8
+            deslisar(10,500,800,390,11,1)
+            DELETE SPRITE 10
+            wait 1000
+            goto opciones
+         endif
+      else
+         SIZE SPRITE 10,135,53
+      endif
+   loop
+
+controlmenu:
+
+   rem fondo
+   sprite 1, 0,0,1
+   rem ventana
+   deslisar(2,-250,20,150,27,10)
+
+   deslisar(3,1000,100,400,28,-10)
+   deslisar(4,-250,480,400,31,10)
+   rem volver
+   deslisar(10,-250,315,400,11,5)
+
+   do
+
+      sprite 600, mousex(),mousey(),6
+      SET SPRITE PRIORITY 600,1
+
+      if SPRITE COLLISION(3,600)
+         SIZE SPRITE 3,187+10,53+3
+         if MOUSECLICK()=1
+            seting(7)=0
+            sprite 3,100,400,28
+            sprite 4,480,400,31
+         endif
+      else
+          SIZE SPRITE 3,187,53
+      endif
+
+      if SPRITE COLLISION(4,600)
+         SIZE SPRITE 4,187+10,53+3
+         if MOUSECLICK()=1
+            seting(7)=1
+            sprite 3,100,400,29
+            sprite 4,480,400,30
+            wait 500
+         endif
+      else
+          SIZE SPRITE 4,187,53
+      endif
+
+      if SPRITE COLLISION(10,600)
+         SIZE SPRITE 10,135+10,53+3
+         if MOUSECLICK()=1
+            DELETE SPRITE 2
+            DELETE SPRITE 3
+            DELETE SPRITE 4
+            deslisar(10,315,800,400,11,1)
+            DELETE SPRITE 10
+            wait 1000
+            goto opciones
+         endif
+      else
+         SIZE SPRITE 10,135,53
+      endif
+   loop
+
+
+
+
+rem
+
+`*******************FIN DEL MENU***********************************************************************************************
+
+
+inicio:
+
+if seting(1)=0 then set display mode 640,480,16
+if seting(1)=1 then set display mode 800,600,16
+if seting(1)=2 then set display mode 1024,768,16
+if seting(1)=3 then set display mode 1152,864,16
+if seting(1)=4 then set display mode 1280,960,16
+if seting(1)=5 then set display mode 1600,1200,16
+REM
+REM SET WINDOW ON
+REM set display mode 1600,1200,16
+rem SET DIR "C:\respaldo\proyecto LQ\"
+rem SET DIR "h:\"
+set ambient light 100
+backdrop off
+sync on
+sync rate 24
+
+
+FOV = 80
+`variables de colision
+global dim d(1)
+global dim e(1)
+
+
+
+
+load image "fx\barra.bmp",11
+sprite 11,SCREEN WIDTH()/2,SCREEN HEIGHT()/2,11
+OFFSET SPRITE 11,SPRITE WIDTH(11)/2,SPRITE HEIGHT(11)/2
+
+load image "fx\cargando.bmp",12
+sprite 12,SCREEN WIDTH()/2,SCREEN HEIGHT()/2,12
+OFFSET SPRITE 12,SPRITE WIDTH(12)/2,SPRITE HEIGHT(12)/2
+
+load image "fx\L1.bmp",13
+load image "fx\L2.bmp",14
+load image "fx\L3.bmp",15
+load image "fx\L4.bmp",16
+load image "fx\L5.bmp",17
+load image "fx\L6.bmp",18
+
+
+sprite 13,40,40,13
+
+sync
+
+global velocidad#=0
+global giro#=0
+global check=0
+global dim cheks(40,1)
+global tiempo=0
+global score=0
+global jugando=0
+global tanda=0
+GLOBAL GOLPETAMANIO=50
+remstart
+fog on
+FOG COLOR rgb(155,155,155)
+FOG DISTANCE 150
+REMend
+
+
+COLOR AMBIENT LIGHT rgb(0,50,100)
+FOG COLOR rgb(0,120,255)
+FOG DISTANCE 150
+fog on
+
+
+REMSTART
+COLOR AMBIENT LIGHT rgb(255,255,180)
+REM SET GAMMA 511, 511,551
+FOG COLOR rgb(250,255,100)
+FOG DISTANCE 150
+fog on
+REMEND
+rem ****************************************************
+
+ load object "casas\calle.x",1
+   load object "casas\columna.x",2
+
+   load object "casas\casa.x",3
+   load object "casas\casa1.x",4
+   load object "casas\casa2.x",5
+   load object "casas\casa3.x",6
+   load object "casas\casa4.x",7
+   load object "casas\casa5.x",8
+   load object "casas\casa6.x",9
+   load object "casas\casa7.x",10
+   load object "casas\casa8.x",11
+   load object "casas\casa9.x",12
+   load object "casas\casa10.x",13
+   load object "casas\casa11.x",14
+   load object "casas\casa12.x",15
+   load object "casas\casa13.x",16
+   load object "casas\casa14.x",17
+   load object "casas\casa15.x",18
+   load object "casas\casa16.x",19
+   load object "casas\casa17.x",20
+   load object "casas\casa18.x",21
+   load object "casas\casa19.x",22
+   load object "casas\casa20.x",23
+   load object "casas\casa21.x",24
+   load object "casas\casa22.x",25
+   load object "casas\casa23.x",26
+   load object "casas\casa24.x",27
+   load object "casas\casa25.x",28
+   load object "casas\casa26.x",29
+   load object "casas\casa27.x",30
+   load object "casas\casa28.x",31
+   load object "casas\casa29.x",32
+   load object "casas\casa30.x",33
+   load object "casas\casa31.x",34
+   load object "casas\casa32.x",35
+   load object "casas\casa33.x",36
+   load object "casas\casa34.x",37
+   load object "casas\casa35.x",38
+   load object "casas\casa36.x",39
+   load object "casas\casa37.x",40
+   load object "casas\casa38.x",41
+   load object "casas\casa39.x",42
+   load object "casas\casa40.x",43
+   load object "casas\casa41.x",44
+   load object "casas\casa42.x",45
+   load object "casas\casa43.x",46
+   load object "casas\casa44.x",47
+   load object "casas\casa45.x",48
+   load object "casas\casa46.x",49
+   load object "casas\casa47.x",50
+   load object "casas\casa48.x",51
+   load object "casas\casa49.x",52
+   load object "casas\casa50.x",53
+   load object "casas\casa51.x",54
+   load object "casas\casa52.x",55
+   load object "casas\casa53.x",56
+   load object "casas\casa54.x",57
+   load object "casas\casa55.x",58
+   load object "casas\casa56.x",59
+   load object "casas\casa57.x",60
+   load object "casas\casa100.x",61
+   load object "casas\casa101.x",62
+   for i=1 to 62
+       rotate object i,90,0,0
+       rem SET SHADOW SHADING ON I
+       rem   SET REFLECTION SHADING ON i
+       hide object i
+   next i
+
+
+load object "casas\cartel1.x",121
+load object "casas\cartel2.x",122
+load object "casas\cartel3.x",123
+load object "casas\cartel4.x",124
+load object "objetos\anuncios\contramano.x",125:SET OBJECT FOG 125,0
+
+load object "casas\cartelEmoto.x",150
+load object "casas\otros\arbol.x",151
+load object "casas\otros\arbol1.x",152
+load object "casas\otros\arbol3.x",153
+load object "casas\otros\arbol2.x",154
+load object "casas\otros\cielo\sky.x",155:SET OBJECT LIGHT 155,0:scale object 155,2000,2000,2000:SET OBJECT FOG 155,0
+
+load object "objetos\autos\toyotahilux.x",300
+load object "objetos\autos\fiat1.x",301
+load object "objetos\autos\fiat128.x",302
+load object "objetos\autos\fusca.x",303
+load object "objetos\autos\minicooper.x",304
+load object "objetos\autos\golf.x",305
+
+position object 300,2000,0,200
+position object 301,2000,0,200
+position object 302,2000,0,200
+position object 303,2000,0,200
+position object 304,2000,0,200
+position object 305,2000,0,200
+
+load object "objetos\animales\dog.x",400
+load object "objetos\animales\cat.x",401
+load object "objetos\personas\inspector.x",402
+
+
+load object "objetos\Plazaartigas\Plazaartigas.x",500:set object transparency 500,4
+load object "objetos\escuela5\escuela.x",501:set object transparency 501,4
+load object "objetos\plaza independencia\plazaind.x",502:set object transparency 502,4 REM SET OBJECT FILTER 502,0,0
+load object "objetos\plaza independencia\plazaind2.x",503:set object transparency 503,5:GHOST OBJECT ON 503:SET OBJECT FOG 503,0
+load object "objetos\plaza independencia\plazaind3.x",504:set object transparency 504,4:GHOST OBJECT ON 504,1:SET OBJECT FOG 504,0
+load object "objetos\molino\molino.x",505
+load object "objetos\Temploviejo\templo.x",506
+load object "objetos\Edificio\edificio.x",507:set object transparency 507,4
+load object "objetos\policiabomberos\polibom.x",508
+load object "objetos\junta\junta.x",509
+load object "objetos\tanqueose\tanquesose.x",511:set object transparency 511,1
+load object "objetos\torre\torre2.x",512:set object transparency 512,3:position object 512,380,0,1020:
+load object "objetos\buzon\buzon.x",513:position object 513,341.5,0.2,839
+load object "objetos\PlazaDeportes\plazadeportes.x",514:set object transparency 514,4
+load object "objetos\Estacion\Estacion.x",515:set object transparency 515,4
+clone object 516,515
+clone object 517,515
+load object "objetos\liceo\liceo.x",518:set object transparency 518,4
+load object "objetos\escuela92\escuela92.x",519:set object transparency 519,4
+load object "objetos\teatro\teatro.x",520:set object transparency 520,4
+load object "objetos\bhu\bhu.x",521
+load object "objetos\escuelamusica\escuelamusica.x",522
+
+
+hide object 121
+hide object 122
+hide object 123
+hide object 124
+hide object 150
+hide object 151
+hide object 152
+hide object 153
+hide object 154
+
+hide object 400
+hide object 401
+hide object 500
+hide object 501
+hide mouse
+
+
+
+
+load image "casas\OTROS\LUZ.tga",2
+load image "OBJETOS\DINAMICOS\GOLPE.BMP",3
+load image "casas\OTROS\bache.bmp",4
+load image "fx\sombras.tga",5
+
+
+
+
+
+
+
+
+load object "casas\vereda.x",157
+load object "casas\FOCO.x",120
+MAKE OBJECT PLAIN 128,12,12:texture object 128,4:set object transparency 128,5:SET OBJECT FOG 128,0:SET OBJECT LIGHT 128,0
+MAKE OBJECT PLAIN 126,12,12:texture object 126,2:set object transparency 126,5:GHOST OBJECT ON 126:SET OBJECT FOG 126,0:SET OBJECT LIGHT 126,0
+MAKE OBJECT PLAIN 127,2,2:XROTATE OBJECT 127,90:texture object 127,3:set object transparency 127,5:GHOST OBJECT ON 127:SET OBJECT FOG 127,0:SET OBJECT LIGHT 127,0
+HIDE OBJECT 127: SCALE OBJECT 127,50,50,50
+hide object 157
+hide object 120
+
+
+
+
+rotate object 120,90,0,0
+rotate object 121,90,0,0
+rotate object 122,90,0,0
+rotate object 123,90,0,0
+rotate object 124,90,0,0
+rotate object 125,90,0,0
+
+
+rotate object 150,90,0,0
+rotate object 151,90,0,0
+rotate object 152,90,0,0
+rotate object 153,90,0,0
+rotate object 154,90,0,0
+rotate object 155,90,0,0
+
+rotate object 157,90,0,0
+
+rotate object 500,90,0,0
+rotate object 501,90,0,0
+rotate object 502,90,0,0
+rotate object 503,90,0,0
+rotate object 504,90,0,0
+rotate object 505,90,0,0
+rotate object 506,90,0,0
+rotate object 507,90,0,0
+rotate object 508,90,0,0
+rotate object 509,90,0,0
+rotate object 511,90,0,0
+rotate object 512,90,0,0
+rotate object 513,90,0,0
+rotate object 514,90,0,0
+rotate object 515,90,0,0
+rotate object 516,90,0,0
+rotate object 517,90,0,0
+rotate object 518,90,0,0
+rotate object 519,90,0,0
+rotate object 520,90,0,0
+rotate object 521,90,0,0
+rotate object 522,90,0,0
+
+
+
+rem cuadra=10
+vereda=550
+GLOBAL casa=3000
+global foco=2200
+GLobal LUZ=6000
+
+global cartel=2000
+global columna=800
+global Emoto=8500
+global arbol=10000
+global animal=20000
+global inspector=21000
+global contramano=0
+global auto=15000
+global densidad=90
+global dim IA_inspector(10,1)
+global dim IA_autos(10,1)
+global dim esenario(7,13,100)
+global colision=0
+global colision1=0
+global colision2=0
+global xob#=0
+global zob#=0
+global dim esenario2(7,13,100)
+global ciclo#=0
+global nafta#=100.0
+global salud#=100.0
+global infracciones=0
+global experiencia=1
+global gameover=0
+GLOBAL dim baches(10)
+
+esenario2(6,11,1)=506:esenario2(6,11,5)=1:esenario2(6,11,9)=1:esenario2(6,11,13)=1:esenario2(6,11,17)=1:esenario2(6,11,21)=1:esenario2(6,11,24)=1:esenario2(6,11,20)=1:esenario2(6,11,16)=1:esenario2(6,11,12)=1
+esenario2(5,7,3)=507:esenario2(5,7,26)=1:esenario2(5,7,7)=1:esenario2(5,7,7)=1:esenario2(5,7,11)=1
+esenario2(2,7,0)=508:esenario2(2,7,27)=1:esenario2(2,7,23)=1:esenario2(2,7,19)=1:esenario2(2,7,15)=1:esenario2(2,7,4)=1:esenario2(2,7,8)=1:esenario2(2,7,12)=1:
+esenario2(7,10,18)=509:esenario2(7,10,14)=1
+esenario2(0,6,0)=511:esenario2(0,6,4)=1:esenario2(0,6,8)=1
+esenario2(3,0,3)=515:
+esenario2(2,12,1)=516:
+esenario2(4,5,0)=517:
+esenario2(3,0,0)=519:esenario2(3,0,19)=1:esenario2(3,0,23)=1:esenario2(3,0,27)=1:esenario2(3,0,16)=1:esenario2(3,0,12)=1:esenario2(3,0,8)=1:esenario2(3,0,4)=1:
+esenario2(3,11,8)=520:esenario2(3,11,12)=1:esenario2(3,11,16)=1:
+esenario2(3,11,2)=521:esenario2(3,11,6)=1:esenario2(3,11,10)=1:
+esenario2(3,6,19)=522:
+
+`esenario2(2,2,5)=1
+`esenario2(2,2,6)=1
+`esenario2(2,2,7)=1
+DELETE SPRITE 13
+sprite 13,40,40,15
+for n=0 to 7 step 1
+
+
+ `   for i=0 to 1 step 1
+    for i=0 to 13 step 1
+if n=0 and i=0 then DELETE SPRITE 13:sprite 13,10,10,14
+if n=2 and i=0 then DELETE SPRITE 13:sprite 13,10,10,15
+if n=4 and i=0 then DELETE SPRITE 13:sprite 13,10,10,16
+if n=5 and i=0 then DELETE SPRITE 13:sprite 13,10,10,17
+if n=7 and i=0 then DELETE SPRITE 13:sprite 13,10,10,18
+
+
+
+
+
+
+
+
+
+        ROTATE SPRITE 11,(n*13+i)*20
+        sync
+        nobjeto=0
+        esenario(n,i,0)=1
+
+     if n=6 and i=10
+        position object 500,n*100,0,i*100
+        esenario(n,i,2)=500
+        nobjeto=nobjeto+1
+
+     else
+
+         if n=7 and i=9
+            position object 501,n*100,0,i*100
+            esenario(n,i,2)=501
+            nobjeto=nobjeto+1
+
+         else
+
+            if n=3 and i=7
+              position object 502,n*100,0,i*100
+             esenario(n,i,2)=502
+             nobjeto=nobjeto+1
+              position object 503,n*100,0,i*100
+             esenario(n,i,3)=503
+             nobjeto=nobjeto+1
+              position object 504,n*100,0.02,i*100
+             esenario(n,i,4)=504
+             nobjeto=nobjeto+1
+
+            else
+
+             if n=7 and i=3
+               position object 505,n*100,0,i*100
+               esenario(n,i,2)=505
+               nobjeto=nobjeto+1
+             else
+
+                if n=0 and i=8
+                  position object 514,n*100,0,i*100
+                   esenario(n,i,2)=514
+                   nobjeto=nobjeto+1
+                else
+
+                if n=0 and i=7
+                  position object 518,n*100,0,i*100
+                   esenario(n,i,2)=518
+                   nobjeto=nobjeto+1
+                else
+
+
+
+
+
+              for hilera=0 to 6 step 1
+
+
+                  if esenario2(n,i,hilera*4)=0
+                        crear_casa(3+rnd(59),-90,35+n*100,0.2,(35+i*100)-(hilera*10)):esenario(n,i,2+nobjeto)=casa-1: nobjeto=nobjeto+1
+
+                     else
+                        if esenario2(n,i,hilera*4)>1
+                           position object esenario2(n,i,hilera*4),35+n*100,0.2,(35+i*100)-(hilera*10)
+                           yrotate object esenario2(n,i,hilera*4),-90
+                           esenario(n,i,2+nobjeto)=esenario2(n,i,hilera*4)
+                           nobjeto=nobjeto+1
+                        endif
+                  endif
+
+                  if esenario2(n,i,hilera*4+1)=0
+                        crear_casa(3+rnd(59),0,(35+n*100)-(hilera*10),0.2,-35+i*100):esenario(n,i,2+nobjeto)=casa-1:nobjeto=nobjeto+1
+                     else
+                        if esenario2(n,i,hilera*4+1)>1
+                           position object esenario2(n,i,hilera*4+1),(35+n*100)-(hilera*10),0.2,-35+i*100
+                           yrotate object esenario2(n,i,hilera*4+1),0
+                           esenario(n,i,2+nobjeto)=esenario2(n,i,hilera*4+1)
+                           nobjeto=nobjeto+1
+                        endif
+                  endif
+
+                  if esenario2(n,i,hilera*4+2)=0
+                        crear_casa(3+rnd(59),90,-35+n*100,0.2,(-35+i*100)+(hilera*10)):esenario(n,i,2+nobjeto)=casa-1:nobjeto=nobjeto+1
+                     else
+                        if esenario2(n,i,hilera*4+2)>1
+                           position object esenario2(n,i,hilera*4+2),-35+n*100,0.2,(-35+i*100)+(hilera*10)
+                           yrotate object esenario2(n,i,hilera*4+2),90
+                           esenario(n,i,2+nobjeto)=esenario2(n,i,hilera*4+2)
+                           nobjeto=nobjeto+1
+                        endif
+                  endif
+
+                  if esenario2(n,i,hilera*4+3)=0
+                        crear_casa(3+rnd(59),180,-35+n*100+(hilera*10),0.2,35+i*100):esenario(n,i,2+nobjeto)=casa-1:nobjeto=nobjeto+1
+                     else
+                        if esenario2(n,i,hilera*4+3)>1
+                           position object esenario2(n,i,hilera*4+3),-35+n*100+(hilera*10),0.2,35+i*100
+                           yrotate object esenario2(n,i,hilera*4+3),180
+                           esenario(n,i,2+nobjeto)=esenario2(n,i,hilera*4+3)
+                           nobjeto=nobjeto+1
+                        endif
+                  endif
+remstart
+                  if (rnd(100)>densidad)then insertar_objeto(arbol,151,n*100+41.5,0.20,i*100+31-(hilera*10),90,100,1,0,3):esenario(n,i,2+nobjeto)=arbol: arbol=arbol+1:nobjeto=nobjeto+1
+                  if (rnd(100)>densidad)then insertar_objeto(arbol,151,n*100-41.5,0.20,i*100-31+(hilera*10),90,100,1,0,3):esenario(n,i,2+nobjeto)=arbol: arbol=arbol+1:nobjeto=nobjeto+1
+                  if (rnd(100)>densidad)then insertar_objeto(arbol,151,n*100+31-(hilera*10),0.20,i*100+41.5,0,100,1,0,3):esenario(n,i,2+nobjeto)=arbol: arbol=arbol+1:nobjeto=nobjeto+1
+                  if (rnd(100)>densidad)then insertar_objeto(arbol,151,n*100-31+(hilera*10),0.20,i*100-41.5,180,100,1,0,3):esenario(n,i,2+nobjeto)=arbol: arbol=arbol+1:nobjeto=nobjeto+1
+/////////////
+                  if (rnd(100-30)>densidad)then insertar_objeto(animal,400,n*100+41,0.20,i*100+35-(hilera*10),90,2.5,1,0,1):esenario(n,i,2+nobjeto)=animal: animal=animal+1: nobjeto=nobjeto+1
+                  if (rnd(100-30)>densidad)then insertar_objeto(animal,400,n*100-42,0.20,i*100-37+(hilera*10),90,2.5,1,0,1):esenario(n,i,2+nobjeto)=animal: animal=animal+1: nobjeto=nobjeto+1
+                  if (rnd(100-30)>densidad)then insertar_objeto(animal,400,n*100+29-(hilera*10),0.20,i*100+45,155,2.5,1,0,1):esenario(n,i,2+nobjeto)=animal: animal=animal+1: objeto=nobjeto+1
+                  if (rnd(100-30)>densidad)then insertar_objeto(animal,400,n*100-33+(hilera*10),0.20,i*100-42.5,180,2.5,1,0,1):esenario(n,i,2+nobjeto)=animal: animal=animal+1: nobjeto=nobjeto+1
+
+                  if (n mod 2)=0
+                        if (rnd(100-20)>densidad)then insertar_objeto(auto,300,n*100+41.5+1.7,0,i*100+31-(hilera*10),90+90,100,1,0,5):esenario(n,i,2+nobjeto)=auto: auto=auto+1: nobjeto=nobjeto+1
+                        if (rnd(100-20)>densidad)then insertar_objeto(auto,300,n*100-41.5-1.7,0,i*100-31+(hilera*10),90+180+90,100,1,0,5):esenario(n,i,2+nobjeto)=auto: auto=auto+1: nobjeto=nobjeto+1
+                  endif
+                  if (i mod 2)=0
+                        if (rnd(100-20)>densidad)then insertar_objeto(auto,300,n*100+31-(hilera*10),0,i*100+41.5+1.7,0+90,100,1,0,5):esenario(n,i,2+nobjeto)=auto: auto=auto+1: nobjeto=nobjeto+1
+                        if (rnd(100-20)>densidad)then insertar_objeto(auto,300,n*100-31+(hilera*10),0,i*100-41.5-1.7,180+90,100,1,0,5):esenario(n,i,2+nobjeto)=auto: auto=auto+1: nobjeto=nobjeto+1
+                  endif
+remend
+rem *****************************
+               next hilera
+
+               CLONE OBJECT vereda,157
+               position object vereda,n*100,0,i*100
+               esenario(n,i,2+nobjeto)=vereda
+               nobjeto=nobjeto+1
+               vereda=vereda+1
+                    endif
+                  endif
+               endif
+            endif
+         endif
+      endif
+
+        CLONE OBJECT vereda,1
+        position object vereda,n*100,0,i*100
+        esenario(n,i,2+nobjeto)=vereda
+        nobjeto=nobjeto+1
+        vereda=vereda+1
+remstart
+        crear_columna(n*100+40.4,3,i*100+1):esenario(n,i,2+nobjeto)=columna-1:nobjeto=nobjeto+1
+        crear_columna(n*100-1,3,i*100+40.4):esenario(n,i,2+nobjeto)=columna-1:nobjeto=nobjeto+1
+        crear_foco(n*100-41.4,i*100+41.4,235):esenario(n,i,2+nobjeto)=foco-1:nobjeto=nobjeto+1
+        crear_foco(n*100,i*100-41.6,90):esenario(n,i,2+nobjeto)=foco-1:nobjeto=nobjeto+1
+        crear_foco(n*100-41.6,i*100,180):esenario(n,i,2+nobjeto)=foco-1:nobjeto=nobjeto+1
+
+
+     insertar_objeto(LUZ,126,n*100-41.4-.8,7.5,i*100+41.4+.8,0,100,1,0,0):esenario(n,i,2+nobjeto)=LUZ: LUZ=LUZ+1: nobjeto=nobjeto+1
+     insertar_objeto(LUZ,126,n*100,7.5,i*100-41.6-1,0,100,1,0,0):esenario(n,i,2+nobjeto)=LUZ: LUZ=LUZ+1: nobjeto=nobjeto+1
+     insertar_objeto(LUZ,126,n*100-41.6-1,7.5,i*100,0,100,1,0,0):esenario(n,i,2+nobjeto)=LUZ: LUZ=LUZ+1: nobjeto=nobjeto+1
+        crear_cartel(n*100-41.4,i*100-41.4,n mod 2,i mod 2):esenario(n,i,2+nobjeto)=cartel-1:nobjeto=nobjeto+1
+
+remstart
+         insertar_objeto(Emoto,150,n*100+41.6,0.20,i*100-20,-90,130,0,0,0)
+        esenario(n,i,2+nobjeto)=Emoto:
+        Emoto=Emoto+1
+        esenario(n,i,1)=nobjeto
+REMEND
+rem *****************************
+
+    next i
+next n
+AUTOCAM OFF
+
+
+delete object 1
+delete object 2
+
+COLOR BACKDROP RGB(0,0,0):SET CAMERA FOV FOV:SET CAMERA RANGE 1,15000
+
+LOAD OBJECT "objetos\pizero\ZANELLA.X",65
+LOAD OBJECT "objetos\pizero\pizzero.X",66
+LOAD OBJECT "objetos\pizero\sombra.X",67
+make object cube 68,0.1
+make object cube 69,0.1
+make object cube 70,0.1
+
+rotate object 65,90,0,0
+rotate object 67,90,0,0
+
+
+SCALE OBJECT 65,31.5,31.5,31.5
+SCALE OBJECT 66,13.5,13.5,13.5
+SCALE OBJECT 67,31.5,31.5,31.5
+
+SCALE OBJECT 402,17,17,17
+
+SCALE OBJECT 125,15,15,15
+
+SET OBJECT COLLISION ON 68
+SET OBJECT COLLISION TO BOXES  68
+SET OBJECT COLLISION ON 69
+SET OBJECT COLLISION TO BOXES  69
+SET OBJECT COLLISION ON 70
+SET OBJECT COLLISION TO BOXES  70
+hide object 68
+hide object 69
+hide object 70
+
+set object transparency 67,4
+GHOST OBJECT ON 67,1
+
+
+`posicion inicial de la moto
+z#=49.5
+`+700
+x#=45.5
+`+300
+
+
+`crea los inspectores
+for n=0 to 10
+   i=rnd(3)
+`Determina en que cara de la cara de la cuadra se creara, y en cual de ellas se ubicara
+  if i=0 then insertar_objeto(inspector,402,100+(rnd(5)*100)+40.5,0.2,100+(rnd(11)*100)+40.5,0,100,0,0,0): inspector=inspector+1
+  if i=1 then insertar_objeto(inspector,402,100+(rnd(5)*100)-40.5,0.2,100+(rnd(11)*100)-40.5,0,100,0,0,0): inspector=inspector+1
+  if i=2 then insertar_objeto(inspector,402,100+(rnd(5)*100)-40.5,0.2,100+(rnd(11)*100)+40.5,0,100,0,0,0): inspector=inspector+1
+  if i=3 then insertar_objeto(inspector,402,100+(rnd(5)*100)+40.5,0.2,100+(rnd(11)*100)-40.5,0,100,0,0,0): inspector=inspector+1
+next n
+position camera 800,30,1300
+point camera 49.5,5,49.5
+sprite 13,40,40,14
+
+
+`Carga los sonidos a utilizar
+load sound "sonidos\motor.wav",1
+LOOP SOUND 1
+load sound "sonidos\ambiente.wav",2
+LOOP SOUND 2
+load sound "sonidos\monedas.wav",3
+load sound "sonidos\bocina.wav",4
+load sound "sonidos\bocina2.wav",5
+load sound "sonidos\bocina3.wav",6
+load sound "sonidos\bocina4.wav",7
+load sound "sonidos\bocina5.wav",8
+load sound "sonidos\bocina6.wav",9
+load sound "sonidos\silbato.wav",10
+load sound "sonidos\123.wav",11
+load sound "sonidos\alerta.wav",12
+load sound "sonidos\punk.wav",13
+
+`CONFIGURA EL VOLUMEN DE LOS SONIDOS
+SET sound VOLUME 1,(seting(6)/2)+5
+SET sound VOLUME 2,(seting(6)/2)+5
+SET sound VOLUME 3,(seting(6)/2)+5
+SET sound VOLUME 4,(seting(6)/2)+5
+SET sound VOLUME 5,(seting(6)/2)+5
+SET sound VOLUME 6,(seting(6)/2)+5
+SET sound VOLUME 7,(seting(6)/2)+5
+SET sound VOLUME 8,(seting(6)/2)+5
+SET sound VOLUME 9,(seting(6)/2)+5
+SET sound VOLUME 10,(seting(6)/2)+5
+SET sound VOLUME 11,(seting(6)/2)+5
+SET sound VOLUME 12,(seting(6)/2)+5
+REM SET sound VOLUME 13,(seting(6)/2)+5
+
+
+
+DELETE SPRITE 12
+delete image 12
+DELETE SPRITE 11
+delete image 11
+DELETE SPRITE 13
+delete image 13
+delete image 14
+delete image 15
+delete image 16
+delete image 17
+delete image 18
+
+h=SOUND SPEED(1)
+SET SOUND VOLUME 1,90
+metros=0
+
+rem RECUADROS DE ESTACIONES E IMC*****************************
+
+load object "objetos\dinamicos\REC.x",90000
+set object transparency 90000,4
+POSITION OBJECT 90000,OBJECT POSITION X(515),OBJECT POSITION Y(515),OBJECT POSITION z(515)
+
+load object "objetos\dinamicos\REC.x",90001
+set object transparency 90001,4
+POSITION OBJECT 90001,OBJECT POSITION X(517),OBJECT POSITION Y(517),OBJECT POSITION z(517)
+
+load object "objetos\dinamicos\REC.x",90002
+set object transparency 90002,4
+POSITION OBJECT 90002,OBJECT POSITION X(516),OBJECT POSITION Y(516),OBJECT POSITION z(516)
+
+load object "objetos\dinamicos\REC.x",90003
+set object transparency 90003,4
+POSITION OBJECT 90003,OBJECT POSITION X(509),OBJECT POSITION Y(509),OBJECT POSITION z(509)
+
+
+
+`crea chekpoints
+for i=0 to 40
+    x=rnd(5)+1
+    z=rnd(11)+1
+    n=rnd(3)
+    if n=0 then cheks(i,0)=(x*100)+42;cheks(i,1)=(z*100)+rnd(84)-42
+    if n=1 then cheks(i,0)=(x*100)-42;cheks(i,1)=(z*100)+rnd(84)-42
+    if n=2 then cheks(i,0)=(x*100)+rnd(84)-42;cheks(i,1)=(z*100)+42
+    if n=3 then cheks(i,0)=(x*100)+rnd(84)-42;cheks(i,1)=(z*100)-42
+
+next i
+
+load object "objetos\dinamicos\chek.x",100000
+set object transparency 100000,4
+load image "fx\piza.bmp",100000
+for i=0 to 40
+    clone object 100001+i,100000
+    position object 100001+i,cheks(i,0),.20,cheks(i,1)
+    sprite 100001+i,((OBJECT POSITION z(100001+i)*40)/200)+10,((OBJECT POSITION x(100001+i)*40)/200)+10,100000
+    OFFSET SPRITE 100001+i,SPRITE WIDTH(100001+i)/2,SPRITE HEIGHT(100001+i)/2
+next i
+
+`crea minimapa
+load image "fx\minimapa.bmp",7
+sprite 1,0,0,7
+SET SPRITE ALPHA 1, 100
+load image "fx\punto.bmp",8
+sprite 2,0,0,8
+load image "fx\REGRESE.bmp",9
+sprite 3,SCREEN WIDTH()/2,SCREEN HEIGHT()/2,9
+OFFSET SPRITE 3,SPRITE WIDTH(3)/2,SPRITE HEIGHT(3)/2
+hide sprite 3
+load image "fx\ENTREGAR.bmp",10
+sprite 4,SCREEN WIDTH()/2,SCREEN HEIGHT()/2,10
+OFFSET SPRITE 4,SPRITE WIDTH(4)/2,SPRITE HEIGHT(4)/2
+hide sprite 4
+
+
+
+
+load image "fx\MOTObarra.bmp",11
+sprite 5,56,SCREEN HEIGHT()-56+30,11
+load image "fx\MOTO.bmp",12
+sprite 6,0,SCREEN HEIGHT()-56,12
+
+load image "fx\ESTADObarra.bmp",13
+sprite 7,56,SCREEN HEIGHT()-112+30,13
+
+load image "fx\ESTADO.bmp",14
+sprite 8,0,SCREEN HEIGHT()-112,14
+
+load image "fx\NAFTAbarra.bmp",15
+sprite 9,56,SCREEN HEIGHT()-168+30,15
+
+load image "fx\NAFTA.bmp",16
+sprite 10,0,SCREEN HEIGHT()-168,16
+
+
+load image "fx\TIEMPO.bmp",17
+sprite 11,0,SCREEN HEIGHT()-224,17
+
+
+load image "fx\CARGARNAFTA.bmp",18
+sprite 12,SCREEN WIDTH()/2,SCREEN HEIGHT()/2+44,18
+OFFSET SPRITE 12,SPRITE WIDTH(12)/2,SPRITE HEIGHT(12)/2
+hide sprite 12
+
+
+
+rem movimiento de la camara al inicio //////////////////////////////////////////
+remstart
+position camera 800,30,1300
+ point camera 49.5,5,49.5
+while distancia(camera position x(),camera position z(),49.5,49.5)>20
+   move camera 5
+   position object 155,camera position x(),5,camera position z()
+   optimizar()
+   sync
+endwhile
+remend
+
+
+
+
+
+
+
+
+
+ load image "fx\score\ONE.BMP" ,2031:
+ load image "fx\score\TWO.BMP" ,2032:
+ load image "fx\score\TREE.BMP" ,2033:
+ load image "fx\score\GO.BMP" ,2034:
+
+
+
+   REM hide sprite 12
+
+
+
+
+
+
+
+
+
+iniciarcronometro()
+iniciarvelocimetro()
+iniciarscore()
+
+do
+REM MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+   cronometro()
+   SCORE()
+
+   rem rota la aguja del velocimetro
+   ROTATE SPRITE 2002, (velocidad#*180)-45+(RND(1)*velocidad#*2)
+   ciclo#=ciclo#+0.45
+
+   if ciclo#>360 then ciclo#=0
+   `hace caer el agua de la fuente por medio de rotacion de textura
+   SCROLL OBJECT TEXTURE 503,0,-.01
+   `determinan las calles por donde circulan
+   n=int(((z#-42)/100)+1)
+   i=int(((x#-42)/100)+1)
+   remstart
+   set cursor 10,10
+   print wrapvalue(OBJECT ANGLE Y(65))
+   print e(0)
+   print e(1)
+   print IA_inspector(0,0)
+   print IA_inspector(1,0)
+   print IA_inspector(2,0)
+   print colision
+   print colision1
+   print colision2
+
+   print GET OBJECT COLLISION X()
+   print GET OBJECT COLLISION z()
+   remend
+rem *****************************
+
+   hide object 125
+
+   `determina si se esta en infraccion de contramano
+   contramano=0
+      if (e(0)=1 and e(1)=0)
+         if ((i mod 2)=0) and COS(wrapvalue(OBJECT ANGLE Y(65)))<-.34 then contramano=1
+         if ((i mod 2)=1) and COS(wrapvalue(OBJECT ANGLE Y(65)))>.34 then contramano=1
+      ENDIF
+      if (e(0)=0 and e(1)=1)
+         if ((n mod 2)=1) and SIN(wrapvalue(OBJECT ANGLE Y(65)))<-.34 then contramano=1
+         if ((n mod 2)=0) and SIN(wrapvalue(OBJECT ANGLE Y(65)))>.34 then contramano=1
+      ENDIF
+      if contramano=1 then  show object 125
+
+
+   `resetea las coordenadas del inspector observador
+   xob#=0:zob#=0
+   `Carga la intelgencia del inspector
+   IAinspector()
+   `Carga la intelgencia de los autos en movimiento
+   IAauto()
+
+
+
+
+   `determina la frecuencia del sonido del motor
+   SET SOUND SPEED 1,h+velocidad#*50000
+
+
+
+
+   `almacena los valores viejos de la posicion de la moto
+   x1#=object POSITION X(65)
+   z1#=object POSITION z(65)
+
+
+   `rota las ruedas de la moto
+   metros#=metros#+velocidad#
+   rotate LIMB 65,7,0,0,metros#*100
+   rotate LIMB 65,8,0,0,metros#*100
+
+
+
+   `control por teclados flechas (derecha, izquierda, arriba, abajo)
+   IF JUGANDO=1
+      if CONTROLkey() then JUGANDO=2
+   ELSE
+      IF JUGANDO=2 AND CONTROLkey() THEN JUGANDO=1
+
+   ENDIF
+   if jugando =1
+      tiempo=timer()-inicio
+      if upkey() then  velocidad#=velocidad#+.01
+      if downkey() then  velocidad#=velocidad#-.01
+      if leftkey() and colision2=0 then giro#=giro#-.5
+      if rightkey() and colision1=0 then giro#=giro#+.5
+
+   else
+      if jugando=0
+         c=c+1
+
+            if c>0 and c<40 then sprite 2031,SCREEN WIDTH()/2,SCREEN HEIGHT()/2-100,2033:SIZE SPRITE 2031,c*2,c*2:OFFSET SPRITE 2031,SPRITE WIDTH(2031)/2,SPRITE HEIGHT(2031)/2:
+            if c>39 and c<80 then sprite 2031,SCREEN WIDTH()/2,SCREEN HEIGHT()/2-100,2032:size SPRITE 2031,c*2-80,c*2-80:OFFSET SPRITE 2031,SPRITE WIDTH(2031)/2,SPRITE HEIGHT(2031)/2:
+            if c>79 and c<120 then sprite 2031,SCREEN WIDTH()/2,SCREEN HEIGHT()/2-100,2031:size SPRITE 2031,c*2-160,c*2-160:OFFSET SPRITE 2031,SPRITE WIDTH(2031)/2,SPRITE HEIGHT(2031)/2:
+            if c>119 and c<140 then sprite 2031,SCREEN WIDTH()/2,SCREEN HEIGHT()/2-100,2034:size SPRITE 2031,c*3-240,c*3-240:OFFSET SPRITE 2031,SPRITE WIDTH(2031)/2,SPRITE HEIGHT(2031)/2:
+            if c=140 then delete sprite 2031: delete image 2031: delete image 2032: delete image 2033: delete image 2034:jugando=1:inicio=timer()
+
+            if c=5 THEN PLAY SOUND 11
+            if c=45 THEN PLAY SOUND 11
+            if c=85 THEN PLAY SOUND 11
+            if c=125 THEN PLAY SOUND 11
+
+      endif
+   endif
+   `control sobre la variable de velocidad
+   if velocidad#>.7 then velocidad#=.7
+   if velocidad#<-.1 then velocidad#=-.1
+   if velocidad#>0 then velocidad#=velocidad#-.005
+   if velocidad#<0 then velocidad#=velocidad#+.005
+   if abs(velocidad#)<.1 then velocidad=0
+
+   `if velocidad#*giro#>1.8 then velocidad#=velocidad#*.8:
+   `if velocidad#*giro#<-1.8 then velocidad#=velocidad#*.8:
+
+
+   `control sobre la variable de giro
+   if giro#>0 then giro#=giro#-.25
+   if giro#<0 then giro#=giro#+.25
+   if giro#>5 then giro#=5
+   if giro#<-5 then giro#=-5
+
+
+   SET OBJECT FRAME 66,int(giro#)+9
+
+   if abs(velocidad#)<.05 then SET OBJECT FRAME 66,100-int(abs(velocidad#)*1400)
+
+
+   `verifica que tipo de colision esta en preoseso y toma la desicion a hacer
+   if colision=1 then x#=x1#:z#=z1#: if velocidad#>0 then velocidad#=0:salud#=salud#-20:
+   if colision1=1 then x#=x1#:z#=z1#:a#=a#-1:if giro#<0 then giro#=2:salud#=salud#-20:
+   if colision2=1 then x#=x1#:z#=z1#:a#=a#+1:if giro#>0 then giro#=-2:salud#=salud#-20:
+   colision=0
+   colision1=0
+   colision2=0
+
+
+   a#=wrapvalue(a#+giro#)
+   `calcula la posicion de la camara detras de la moto
+   x#=newxvalue(x#,a#,velocidad#)
+   z#=newzvalue(z#,a#,velocidad#)
+   `calcula las posiciones de los cubos de colision
+   x2#=newxvalue(x#,a#,.8)
+   z2#=newzvalue(z#,a#,.8)
+   x3#=newxvalue(x#,a#+90,.30)
+   z3#=newzvalue(z#,a#+90,.30)
+   x4#=newxvalue(x#,a#-90,.30)
+   z4#=newzvalue(z#,a#-90,.30)
+
+
+   determinar_posicion(x#,z#,0)
+   determinar_posicion(x1#,z1#,1)
+
+
+`CHOQUE CON VEREDAS
+   if d(0)<1 and d(1)<1
+      x#=x1#
+      z#=z1#
+      `RESTA ENERGIA DE SALUD SI CHOCAMOS CONTRA LA VEREDA
+      IF SOUND PLAYING(13)=0 AND (ABS(velocidad#))>.05 THEN PLAY SOUND 13:IF OBJECT VISIBLE(127)=0 THEN SHOW OBJECT 127
+
+
+      salud#=salud#-1*ABS(velocidad#)
+      if velocidad#>0.1 then velocidad#=0.1
+   endif
+
+
+
+   if d(0)<1 and d(1)<1 and e(0)<1 and e(1)<1
+      x#=x1#
+      z#=z1#
+      if velocidad#>0.1 then velocidad#=0.1
+    else
+      if d(0)<1 and d(1)<1 and e(1)<1 and e(0)>0 then x#=x1#:if velocidad#>0.1 then velocidad#=0.1
+      if d(0)<1 and d(1)<1 and e(0)<1 and e(1)>0 then z#=z1#:if velocidad#>0.1 then velocidad#=0.1
+   endif
+
+   `determina los limites del mapa
+   hide sprite 3
+   if x#<42 then x#=42;show sprite 3
+   if x#>658 then x#=658;show sprite 3
+   if z#<42 then z#=42;show sprite 3
+   if z#>1258 then z#=1258;show sprite 3
+
+   `actualiza la posicion del los objetos de la primera persina(moto, pizzero, sombra, cartel)
+
+
+   position object 65,x#,(rnd(1)*velocidad#)/40+.05,z#:yrotate object 65,a#
+   position object 67,x#-.01,0.05,z#-.01:yrotate object 67,a#
+   position object 66,x#,(rnd(1)*velocidad#)/40.08+.1,z#:yrotate object 66,a#
+   position object 68,x2#,.3,z2#:yrotate object 68,a#
+   position object 69,x3#,.3,z3#:yrotate object 69,a#:move object 69,.6
+   position object 70,x4#,.3,z4#:yrotate object 70,a#:move object 70,.6
+
+   `cartel de contramano
+   position object 125,x#,1,z#:yrotate object 125,wrapvalue(ciclo#*5+a#)
+   set cursor 10,10
+
+   `print OBJECT ANGLE Y(65)
+   `PRINT agulo_entre_objetos(300,65)
+   `PRINT agulo_entre_objetos(301,65)
+   `PRINT agulo_entre_objetos(302,65)
+   `PRINT agulo_entre_objetos(303,65)
+   `PRINT agulo_entre_objetos(304,65)
+
+
+
+   `actualiza las posicion de la camara y del cielo (155) con el mouse
+   `cx#=newxvalue(x1#,wrapvalue(a#+180-giro#*6+mousex()),3+velocidad#)
+   `cz#=newzvalue(z1#,wrapvalue(a#+180-giro#*6+mousex()),3+velocidad#)
+   `actualiza las posicion de la camara y del cielo (155) sin el mouse
+   cx#=newxvalue(x1#,wrapvalue(a#+180-giro#*6),3+velocidad#)
+   cz#=newzvalue(z1#,wrapvalue(a#+180-giro#*6),3+velocidad#)
+
+
+   `si xob# o zob# adquieren valor la camara se pociciona en el como por ejem. el inspector de transito
+   if xob#>0 or zob#>0
+      position camera xob#,2.5,zob#: move camera -1.5
+      position object 155,xob#,2.0,zob#
+   else
+   `si no se posiciona detras de la moto
+      position camera cx#,2.0,cz#
+      position object 155,cx#,2.0,cz#
+   endif
+
+   point camera x1#,y#+1.3,z1#
+
+   `crea el punto en el mapa
+   SIZE SPRITE 2,5+ wrapvalue(ciclo#*35)/40 , 5+wrapvalue(ciclo#*35)/40
+   ROTATE SPRITE 2,a#
+   OFFSET SPRITE 2,SPRITE WIDTH(2)/2,SPRITE HEIGHT(2)/2
+   sprite 2,((OBJECT POSITION z(66)*40)/200)+10,((OBJECT POSITION x(66)*40)/200)+10,8
+   SET SPRITE PRIORITY 2,1
+
+   IF SHIFTKEY()
+
+      if sprite visible(2)
+         hide sprite 1
+         hide sprite 2
+         for s=100001 to 100001+40
+             if sprite exist(s) then  hide sprite s
+         next s
+      else
+         show sprite 1
+         show sprite 2
+         for s=100001 to 100001+40
+             if sprite exist(s) then  show sprite s
+         next s
+      endif
+      WAIT 100
+   ENDIF
+
+
+nafta#=nafta#-abs(velocidad#/30)
+if nafta#>1 then STRETCH SPRITE 9, nafta#, 100
+if nafta#<35 then  SET SPRITE DIFFUSE 9,255-wrapvalue(ciclo#*35)/2,255,255-wrapvalue(ciclo#*35)/2:if SOUND PLAYING(12)=0 then PLAY sound 12
+if salud#>1 THEN STRETCH SPRITE 7, salud#, 100
+if salud#<25 then SET SPRITE DIFFUSE 7,255,255-wrapvalue(ciclo#*35)/2,255-wrapvalue(ciclo#*35)/2:if SOUND PLAYING(12)=0 then PLAY sound 12
+if infracciones>3 and SPRITE EXIST(23) then SET SPRITE DIFFUSE 23,255,255-wrapvalue(ciclo#*35)/2,255-wrapvalue(ciclo#*35)/2:if SOUND PLAYING(12)=0 then PLAY sound 12
+STRETCH SPRITE 5,experiencia,100
+
+
+if salud#<2 and sprite exist(14)=0
+      load image "fx\gameoverPORROTURA.bmp",19
+      sprite 14,SCREEN WIDTH()/2,SCREEN HEIGHT()/2+44,19
+      OFFSET SPRITE 14,SPRITE WIDTH(14)/2,SPRITE HEIGHT(14)/2
+      gameover=1
+   else
+      if sprite exist(14)then  SET SPRITE DIFFUSE 14,255,255-wrapvalue(ciclo#*35)/2,255-wrapvalue(ciclo#*35)/2
+endif
+
+if nafta#<2 and sprite exist(14)=0
+      load image "fx\gameoverSINNAFTA.bmp",19
+      sprite 14,SCREEN WIDTH()/2,SCREEN HEIGHT()/2+44,19
+      OFFSET SPRITE 14,SPRITE WIDTH(14)/2,SPRITE HEIGHT(14)/2
+      gameover=1
+   else
+      if sprite exist(14)then  SET SPRITE DIFFUSE 14,255,255-wrapvalue(ciclo#*35)/2,255-wrapvalue(ciclo#*35)/2
+endif
+
+
+if infracciones>4 and sprite exist(14)=0
+      load image "fx\gameoverpormultas.bmp",19
+      sprite 14,SCREEN WIDTH()/2,SCREEN HEIGHT()/2+44,19
+      OFFSET SPRITE 14,SPRITE WIDTH(14)/2,SPRITE HEIGHT(14)/2
+      gameover=1
+   else
+      if sprite exist(14)then  SET SPRITE DIFFUSE 14,255,255-wrapvalue(ciclo#*35)/2,255-wrapvalue(ciclo#*35)/2
+
+endif
+if gameover=1
+`gosub inicio
+endif
+
+GOLPE()
+luces()
+ chekpoints()
+`hace girar los tambuchos de nafta
+   estaciones()
+   imc()
+    optimizar()
+
+
+
+
+   sync
+loop
+
+function crear_columna(x#,y#,z#)
+         CLONE OBJECT columna,2
+         position object columna,x#,0,z#
+
+         columna=columna+1
+endfunction
+
+
+`calcula la distancia entre 2 coordenadas (solo en dos dimenciones)
+function distancia(x#,z#,x1#,z1#)
+         a#=x1#-x#
+         b#=z1#-z#
+         c#=sqrt((a#*a#)+(b#*b#))
+endfunction c#
+
+function hallar_angulo(xa#,za#,xb#,zb#)
+
+         angulo#=acos(((xa#*xb#)+(za#*zb#)) / (sqrt(exp(xa#)+exp(za#)) * sqrt(exp(xb#)+exp(zb#)) ))
+endfunction angulo#
+
+function crear_cartel(x#,z#,sx,sz)
+
+         if sx=1 and sz=1 then CLONE OBJECT cartel,121
+         if sx=1 and sz=0 then CLONE OBJECT cartel,123
+         if sx=0 and sz=1 then CLONE OBJECT cartel,122
+         if sx=0 and sz=0 then CLONE OBJECT cartel,124
+         position object cartel,x#,-1,z#
+         scale object cartel,200,200,200
+         set object light cartel,0
+      rem    texture object cartel,1,2
+     rem     set object effect cartel,2
+         cartel=cartel+1
+endfunction
+
+function crear_foco(x#,z#,angulo)
+         CLONE OBJECT foco,120
+         position object foco,x#,0,z#
+         YROTATE OBJECT  foco,angulo
+      rem    texture object foco,1,1
+      rem    set object effect foco,2
+         foco=foco+1
+
+         endfunction
+
+FUNCTION crear_casa(casa_a_clonar,angulo,x#,y#,z#)
+         CLONE OBJECT casa,casa_a_clonar
+         position object casa,x#,y#-.10,z#
+         YROTATE OBJECT  casa,angulo
+
+
+         casa=casa+1
+endfunction
+
+`funcion encargada de insertar objetos, pero de manera universal
+function insertar_objeto(nobjetodest,nobjetoclonar,x#,y#,z#,angulo,tamanio,transparencia,animacion,tipo)
+         if tipo>0
+               nobjetoclonar=nobjetoclonar+rnd(tipo)
+               CLONE OBJECT nobjetodest,nobjetoclonar
+               if nobjetoclonar=151 or nobjetoclonar=152 or nobjetoclonar=153 or nobjetoclonar=154 then scale object nobjetodest,tamanio+100,tamanio+100,tamanio+rnd(25)+70:angulo=rnd(3)*90
+               if nobjetoclonar>299 and nobjetoclonar<320 then SET OBJECT COLLISION ON nobjetodest:SET OBJECT COLLISION TO BOXES  nobjetodest `SET SPHERE MAPPING ON nobjetodest,6:
+         else
+               CLONE OBJECT nobjetodest,nobjetoclonar
+               if nobjetoclonar=402 then IA_inspector(nobjetodest-21000,0)=nobjetodest
+         endif
+
+
+         position object nobjetodest,x#,y#,z#
+         yrotate object nobjetodest,angulo
+         if tamanio<>100 then scale object nobjetodest,tamanio,tamanio,tamanio
+         if transparencia >0 then set object transparency nobjetodest,4
+         if animacion >0 then play object nobjetodest,0,animacion: loop object nobjetodest,0,animacion
+        rem SET OBJECT FILTER nobjetodest,0,0
+endfunction
+
+
+`Determina si me voy dentro de la calle y no sobre la vereda
+
+function determinar_posicion(x,z,w)
+if w=0
+   if x>int((x/100))*100+41 and x<int((x/100))*100+58 then d(0)=1 else d(0)=0
+   if z>int((z/100))*100+41 and z<int((z/100))*100+58 then d(1)=1 else d(1)=0
+
+else
+   if x>=int((x/100))*100+41 and x<int((x/100))*100+58 then e(0)=1 else e(0)=0
+   if z>=int((z/100))*100+41 and z<int((z/100))*100+58 then e(1)=1 else e(1)=0
+
+endif
+
+endfunction
+
+`Funcion inteligencia artificial del inspector
+
+function IAinspector()
+   for n=0 to 10
+      if IA_inspector(n,0)>0
+rem lo oculta si la distancia a la camara es mayor a 150 m
+       if distancia(OBJECT POSITION X(IA_inspector(n,0)),OBJECT POSITION z(IA_inspector(n,0)),OBJECT POSITION X(66),OBJECT POSITION z(66))>150 and OBJECT VISIBLE(IA_inspector(n,0))=1
+             hide object IA_inspector(n,0)
+          else
+             if distancia(OBJECT POSITION X(IA_inspector(n,0)),OBJECT POSITION z(IA_inspector(n,0)),OBJECT POSITION X(66),OBJECT POSITION z(66))<150 and OBJECT VISIBLE(IA_inspector(n,0))=0 then show object IA_inspector(n,0)
+       endif
+rem si la distancia al inspector es menor de 30m y voy contramano me mira y la camara se posiciona en el (xob# y zob#)
+        if distancia(OBJECT POSITION X(IA_inspector(n,0)),OBJECT POSITION z(IA_inspector(n,0)),OBJECT POSITION X(66),OBJECT POSITION z(66))<50
+               if contramano=1
+                  if IA_inspector(n,1)<240
+                     if infracciones=0
+                         load image "fx\multa1.bmp",20
+                         sprite 20+infracciones,SCREEN WIDTH()-100-infracciones*50,100,20+infracciones
+                         OFFSET SPRITE 20+infracciones,SPRITE WIDTH(20+infracciones)/2,SPRITE HEIGHT(20+infracciones)/2
+                     endif
+                     if infracciones=1
+                         load image "fx\multa2.bmp",20+infracciones
+                         sprite 20+infracciones,SCREEN WIDTH()-100-infracciones*50,100,20+infracciones
+                         OFFSET SPRITE 20+infracciones,SPRITE WIDTH(20+infracciones)/2,SPRITE HEIGHT(20+infracciones)/2
+                     endif
+                     if infracciones=2
+                         load image "fx\multa3.bmp",20+infracciones
+                         sprite 20+infracciones,SCREEN WIDTH()-100-infracciones*50,100,20+infracciones
+                         OFFSET SPRITE 20+infracciones,SPRITE WIDTH(20+infracciones)/2,SPRITE HEIGHT(20+infracciones)/2
+                     endif
+                     if infracciones=3
+                         load image "fx\multa4.bmp",20+infracciones
+                         sprite 20+infracciones,SCREEN WIDTH()-100-infracciones*50,100,20+infracciones
+                         OFFSET SPRITE 20+infracciones,SPRITE WIDTH(20+infracciones)/2,SPRITE HEIGHT(20+infracciones)/2
+                     endif
+
+                     if infracciones<5 then infracciones=infracciones+1
+                     play sound 10
+                  endif
+
+                  point object IA_inspector(n,0),OBJECT POSITION X(66),0,OBJECT POSITION z(66)
+                  xob#=OBJECT POSITION X(IA_inspector(n,0)):zob#=OBJECT POSITION z(IA_inspector(n,0))
+                  SET OBJECT FRAME IA_inspector(n,0),100
+                  IA_inspector(n,1)=600
+               endif
+
+               if contramano=0 and IA_inspector(n,1)=600
+                  IA_inspector(n,1)=0
+
+               endif
+
+        endif
+rem animacion si no hay nada que hacer
+        if IA_inspector(n,1)=0 and rnd(10)<1 then IA_inspector(n,1)=IA_inspector(n,1)+1
+        if IA_inspector(n,1)>0 and IA_inspector(n,1)<240 then SET OBJECT FRAME IA_inspector(n,0),IA_inspector(n,1)/6:IA_inspector(n,1)=IA_inspector(n,1)+1
+        if IA_inspector(n,1)=239 then IA_inspector(n,1)=0
+
+      ENDIF
+    `print distancia(OBJECT POSITION X(IA_inspector(n,0)),OBJECT POSITION z(IA_inspector(n,0)),OBJECT POSITION X(66),OBJECT POSITION z(66))
+
+   next n
+
+        `print infracciones
+
+   endfunction
+
+function IAauto()
+
+for a=0 to 4 step 1
+   move object a+300,.4
+   if distancia(OBJECT POSITION X(a+300),OBJECT POSITION z(a+300),OBJECT POSITION X(66),OBJECT POSITION z(66))>201 and rnd(300)>111
+
+      x=int(OBJECT POSITION X(66)/100)*100+50
+      z=int(OBJECT POSITION z(66)/100)*100+50
+      direccion=rnd(3)
+      if direccion=0
+           if ((z/100 mod 2)=0) then position object a+300,x-110,0,z:yrotate object a+300,90
+           if ((z/100 mod 2)=1) then position object a+300,x+110,0,z:yrotate object a+300,90+180
+      endif
+      if direccion=1
+           if ((x/100 mod 2)=1) then position object a+300,x,0,z-110:yrotate object a+300,0
+           if ((x/100 mod 2)=0) then position object a+300,x,0,z+110:yrotate object a+300,180
+      endif
+
+      if direccion=2
+           if ((z/100 mod 2)=0) then position object a+300,x+110,0,z:yrotate object a+300,90
+           if ((z/100 mod 2)=1) then position object a+300,x-110,0,z:yrotate object a+300,90+180
+      endif
+      if direccion=3
+           if ((x/100 mod 2)=1) then position object a+300,x,0,z+110:yrotate object a+300,0
+           if ((x/100 mod 2)=0) then position object a+300,x,0,z-110:yrotate object a+300,180
+      endif
+    endif
+   distancia_entre_autos(a)
+
+REMSTART
+   i=rnd(3)
+`Determina en que cara de la cara de la cuadra se creara, y en cual de ellas se ubicara
+  if i=0 then insertar_objeto(inspector,402,100+(rnd(5)*100)+50,0,100+(rnd(11)*100)+40.5,0,100,0,0,0): inspector=inspector+1
+  if i=1 then insertar_objeto(inspector,402,100+(rnd(5)*100)-40.5,0.2,100+(rnd(11)*100)-40.5,0,100,0,0,0): inspector=inspector+1
+  if i=2 then insertar_objeto(inspector,402,100+(rnd(5)*100)-40.5,0.2,100+(rnd(11)*100)+40.5,0,100,0,0,0): inspector=inspector+1
+  if i=3 then insertar_objeto(inspector,402,100+(rnd(5)*100)+40.5,0.2,100+(rnd(11)*100)-40.5,0,100,0,0,0): inspector=inspector+1
+REMEND
+rem *****************************
+
+next a
+
+endfunction
+
+
+REM FUNCION QUE DETECTA SI LA DISTANCIA ENTRE UN AUTO Y ES <20 los separa en 50
+function distancia_entre_autos(auto)
+b=0
+      for a=0 to 5 step 1
+         if a<auto or a>auto
+            if distancia(OBJECT POSITION X(a+300),OBJECT POSITION z(a+300),OBJECT POSITION X(auto+300),OBJECT POSITION z(auto+300))<5 and abs(agulo_entre_objetos(auto+300,a+300))<20 and object angle y(auto+300)=object angle y(a+300) THEN move object auto+300,-.4: b=1
+            if distancia(OBJECT POSITION X(a+300),OBJECT POSITION z(a+300),OBJECT POSITION X(auto+300),OBJECT POSITION z(auto+300))<20 and agulo_entre_objetos(auto+300,a+300)>0 and agulo_entre_objetos(auto+300,a+300)<80 THEN move object auto+300,-.4: b=1
+
+
+         endif
+     next a
+     if distancia(OBJECT POSITION X(65),OBJECT POSITION z(65),OBJECT POSITION X(auto+300),OBJECT POSITION z(auto+300))<5 and abs(agulo_entre_objetos(auto+300,65))<20 THEN move object auto+300,-.4: b=1: if rnd(100)>95 then play sound auto+4
+     if b=0
+         ROTATE LIMB auto+300, 3, 0,0,ciclo#*140
+         ROTATE LIMB auto+300, 4, 0,0,ciclo#*140
+         ROTATE LIMB auto+300, 5, 0,0,-ciclo#*140
+         ROTATE LIMB auto+300, 6, 0,0,-ciclo#*140
+     endif
+
+endfunction
+
+function agulo_entre_puntos2(x0#,y0#,x1#,y1#,x2#,y2#)
+vec1=MAKE VECTOR2(11)
+vec2=MAKE VECTOR2(12)
+vec3=MAKE VECTOR2(13)
+vec4=MAKE VECTOR2(14)
+
+
+set vector2 11,( x1# - x0#),(y1#-y0#)
+set vector2 12,( x2# - x0#),(y2#-y0#)
+NORMALIZE VECTOR2 13,11
+NORMALIZE VECTOR2 14,12
+angulo#=acos(DOT PRODUCT VECTOR2(13,14))
+
+endfunction angulo#
+
+function agulo_entre_objetos(a,b)
+
+X0#=OBJECT POSITION X(a)
+Z0#=OBJECT POSITION Z(a)
+
+X1#=newxvalue(OBJECT POSITION X(a),OBJECT angle y(a),1)
+Z1#=newzvalue(OBJECT POSITION Z(a),OBJECT angle y(a),1)
+
+X2#=OBJECT POSITION X(b)
+Z2#=OBJECT POSITION Z(b)
+
+vec1=MAKE VECTOR2(11)
+vec2=MAKE VECTOR2(12)
+vec3=MAKE VECTOR2(13)
+vec4=MAKE VECTOR2(14)
+vec5=MAKE VECTOR2(15)
+vec6=MAKE VECTOR2(16)
+
+
+set vector2 11,( X1# - X0#),(Z1#-Z0#)
+set vector2 12,( X2# - X0#),(Z2#-Z0#)
+set vector2 15,(Z1#-Z0#),-( X1# - X0#)
+
+NORMALIZE VECTOR2 13,11
+NORMALIZE VECTOR2 14,12
+NORMALIZE VECTOR2 16,15
+
+
+angulo#=acos(DOT PRODUCT VECTOR2(13,14))
+angulo2#=acos(DOT PRODUCT VECTOR2(16,14))
+
+if angulo2#>90 then angulo#=-angulo#
+endfunction angulo#
+
+
+
+rem funcion encargada de ocultar los objetos que estan a una determinada distancia
+
+function optimizar()
+
+x3#=camera position x()/100
+z3#=camera position z()/100
+for n=0 to 7
+    for i=0 to 13
+
+
+        if distancia(x3#,z3#,n,i)>2.07 and esenario(n,i,0)=1
+           for nobjeto=0 to esenario(n,i,1)
+               hide object esenario(n,i,2+nobjeto)
+           next nobjeto
+           esenario(n,i,0)=0
+
+
+        else
+
+           if distancia(x3#,z3#,n,i)<2.07 and esenario(n,i,0)=0
+              for nobjeto=0 to esenario(n,i,1)
+                 show object esenario(n,i,2+nobjeto)
+              next nobjeto
+              esenario(n,i,0)=1
+           endif
+        endif
+
+        if esenario(n,i,0)=1
+           for nobjeto=0 to esenario(n,i,1)
+               if OBJECT COLLISION(69,esenario(n,i,2+nobjeto)) and esenario(n,i,2+nobjeto)>14999 and esenario(n,i,2+nobjeto)<20000 then colision1=1
+               if OBJECT COLLISION(70,esenario(n,i,2+nobjeto)) and esenario(n,i,2+nobjeto)>14999 and esenario(n,i,2+nobjeto)<20000 then colision2=1
+               if OBJECT COLLISION(68,esenario(n,i,2+nobjeto)) and esenario(n,i,2+nobjeto)>14999 and esenario(n,i,2+nobjeto)<20000 then colision=1
+
+           next nobjeto
+        endif
+    next i
+next n
+
+endfunction
+
+
+function chekpoints()
+         hide sprite 4
+         for i=0 to 40
+             if object exist(100001+i)
+                rem object 100001+i,cheks(i,0),.20,cheks(i,1)
+                yrotate object 100001+i,wrapvalue(-ciclo#*5)
+                if distancia(OBJECT POSITION X(100001+i),OBJECT POSITION z(100001+i),OBJECT POSITION X(66),OBJECT POSITION z(66))<3 then show sprite 4;IF spacekey() then delete object 100001+i;delete sprite 100001+i;play sound 3;experiencia=experiencia+1:if (300000-tiempo>0) then score=score+20+int(300000-tiempo)/1000 else score=score+20
+             endif
+         next i
+endfunction
+function estaciones()
+        rem print SCANCODE()
+         hide sprite 12
+         for i=90000 to 90002
+             if object exist(i)
+               SCROLL OBJECT TEXTURE i,wrapvalue(.01),0
+                if distancia(OBJECT POSITION X(i),OBJECT POSITION z(i),OBJECT POSITION X(66),OBJECT POSITION z(66))<10 and nafta#<90.0 then show sprite 12;IF SCANCODE()=19 then score=score-(100-nafta#);nafta#=100.0;play sound 3
+             endif
+         next i
+endfunction
+
+function imc()
+         REM print SCANCODE()
+         hide sprite 12
+         if object exist(90003)
+               SCROLL OBJECT TEXTURE 90003,wrapvalue(.01),0
+                if distancia(OBJECT POSITION X(90003),OBJECT POSITION z(90003),OBJECT POSITION X(66),OBJECT POSITION z(66))<10 and infracciones>1
+                   show sprite 12;
+                   IF SCANCODE()=25 then delete sprite 20+infracciones-1:delete image 20+infracciones-1:infracciones=infracciones-1: play sound 3:score=score-200:WAIT 200:experiencia=experiencia+5
+
+
+
+                endif
+             endif
+endfunction
+function iniciarvelocimetro()
+load image "fx\RELOJ1200.BMP" ,2001:
+sprite 2001,screen WIDTH()-135,SCREEN HEIGHT()-135,2001:
+
+load image "fx\RELOJAGUJA.BMP" ,2002:
+sprite 2002,62+SPRITE X(2001),SPRITE y(2001)+62,2002:
+OFFSET SPRITE 2002, 45, 6
+endfunction
+
+function iniciarcronometro()
+ load image "fx\CRONOMETRO2.BMP" ,2003:
+ sprite 2009,screen WIDTH()-245,SCREEN HEIGHT()-110,2003:
+
+ load image "fx\0.BMP" ,2010:
+ load image "fx\1.BMP" ,2011:
+ load image "fx\2.BMP" ,2012:
+ load image "fx\3.BMP" ,2013:
+ load image "fx\4.BMP" ,2014:
+ load image "fx\5.BMP" ,2015:
+ load image "fx\6.BMP" ,2016:
+ load image "fx\7.BMP" ,2017:
+ load image "fx\8.BMP" ,2018:
+ load image "fx\9.BMP" ,2019:
+
+ sprite 2003,24+SPRITE X(2009),38+SPRITE y(2009),2010:
+ sprite 2004,36+SPRITE X(2009),38+SPRITE y(2009),2010:
+ sprite 2005,56+SPRITE X(2009),38+SPRITE y(2009),2010:
+ sprite 2006,68+SPRITE X(2009),38+SPRITE y(2009),2010:
+
+ SIZE SPRITE 2003, 8, 22
+ SIZE SPRITE 2004, 8, 22
+ SIZE SPRITE 2005, 8, 22
+ SIZE SPRITE 2006, 8, 22
+endfunction
+
+function cronometro()
+digital(2003,tiempo/1000/60/10)
+digital(2004,tiempo/1000/60)
+digital(2005,((tiempo/1000)-((tiempo/1000/60)*60))/10)
+digital(2006,((tiempo/1000)-((tiempo/1000/60)*60)))
+endfunction
+
+
+function digital(nsprite,num)
+
+       if num>9 and num<20 then  num=num-10;
+       if num>19 and num<30 then num=num-20;
+       if num>29 and num<40 then num=num-30;
+       if num>39 and num<50 then num=num-40;
+       if num>49 and num<60 then num=num-50;
+       if num>59 and num<70 then num=num-60;
+
+    select num
+
+         case 0 : SET SPRITE IMAGE nsprite, 2010 : endcase
+         case 1 : SET SPRITE IMAGE nsprite, 2011 : endcase
+         case 2 : SET SPRITE IMAGE nsprite, 2012 : endcase
+         case 3 : SET SPRITE IMAGE nsprite, 2013 : endcase
+         case 4 : SET SPRITE IMAGE nsprite, 2014 : endcase
+         case 5 : SET SPRITE IMAGE nsprite, 2015 : endcase
+         case 6 : SET SPRITE IMAGE nsprite, 2016 : endcase
+         case 7 : SET SPRITE IMAGE nsprite, 2017 : endcase
+         case 8 : SET SPRITE IMAGE nsprite, 2018 : endcase
+         case 9 : SET SPRITE IMAGE nsprite, 2019 : endcase
+    endselect
+endfunction
+
+function iniciarscore()
+
+ load image "fx\score\0.BMP" ,2020:
+ load image "fx\score\1.BMP" ,2021:
+ load image "fx\score\2.BMP" ,2022:
+ load image "fx\score\3.BMP" ,2023:
+ load image "fx\score\4.BMP" ,2024:
+ load image "fx\score\5.BMP" ,2025:
+ load image "fx\score\6.BMP" ,2026:
+ load image "fx\score\7.BMP" ,2027:
+ load image "fx\score\8.BMP" ,2028:
+ load image "fx\score\9.BMP" ,2029:
+ load image "fx\score\score.BMP" ,2030:
+ sprite 2030,screen WIDTH()/2-50,SCREEN HEIGHT()-110,2030:
+
+ sprite 2010,SPRITE X(2030),38+SPRITE y(2030),2020:
+ sprite 2011,SPRITE X(2030)+24,38+SPRITE y(2030),2020:
+ sprite 2012,SPRITE X(2030)+24*2,38+SPRITE y(2030),2020:
+ sprite 2013,SPRITE X(2030)+24*3,38+SPRITE y(2030),2020:
+ sprite 2014,SPRITE X(2030)+24*4,38+SPRITE y(2030),2020:
+ sprite 2015,SPRITE X(2030)+24*5,38+SPRITE y(2030),2020:
+
+ endfunction
+
+ function SCORE()
+
+print
+scorefont(2010,val(RIGHT$(str$(score/100000,0),1)))
+scorefont(2011,val(RIGHT$(str$(score/10000,0),1)))
+scorefont(2012,val(RIGHT$(str$(score/1000,0),1)))
+scorefont(2013,val(RIGHT$(str$(score/100,0),1)))
+scorefont(2014,val(RIGHT$(str$(score/10,0),1)))
+scorefont(2015,val(RIGHT$(str$(score,0),1)))
+
+
+
+endfunction
+
+function scorefont(nsprite,num)
+
+  select num
+
+         case 0 : SET SPRITE IMAGE nsprite, 2020 : endcase
+         case 1 : SET SPRITE IMAGE nsprite, 2021 : endcase
+         case 2 : SET SPRITE IMAGE nsprite, 2022 : endcase
+         case 3 : SET SPRITE IMAGE nsprite, 2023 : endcase
+         case 4 : SET SPRITE IMAGE nsprite, 2024 : endcase
+         case 5 : SET SPRITE IMAGE nsprite, 2025 : endcase
+         case 6 : SET SPRITE IMAGE nsprite, 2026 : endcase
+         case 7 : SET SPRITE IMAGE nsprite, 2027 : endcase
+         case 8 : SET SPRITE IMAGE nsprite, 2028 : endcase
+         case 9 : SET SPRITE IMAGE nsprite, 2029 : endcase
+    endselect
+endfunction
+function LUCES()
+   for i=6000 to luz
+             if object exist(i)
+                POINT OBJECT i,camera POSITION X(),camera POSITION y(),camera POSITION z()
+             endif
+         next i
+endfunction
+
+FUNCTION GOLPE()
+      POSITION OBJECT 127,OBJECT POSITION X(66),0.25,OBJECT POSITION Z(66)
+
+   IF OBJECT VISIBLE(127)
+      SCALE OBJECT 127,GOLPETAMANIO,GOLPETAMANIO,GOLPETAMANIO
+      GOLPETAMANIO=GOLPETAMANIO+20
+      IF GOLPETAMANIO>200 THEN HIDE OBJECT 127: SCALE OBJECT 127,10,10,10:GOLPETAMANIO=50
+   ENDIF
+ENDFUNCTION
+
